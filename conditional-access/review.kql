@@ -1,0 +1,11 @@
+// Aggregate only. Review policy names locally before sharing any output.
+SigninLogs
+| where TimeGenerated >= ago(7d)
+| where IsInteractive == true
+| mv-expand policy = ConditionalAccessPolicies
+| extend outcome = tostring(policy.result), policyId = tostring(policy.id)
+| where outcome in ("reportOnlySuccess", "reportOnlyFailure", "reportOnlyInterrupted", "reportOnlyNotApplied")
+| where isnotempty(policyId) and isnotempty(Id)
+| distinct policyId, Id, outcome
+| summarize Evaluations = count() by policyId, outcome
+| order by policyId asc, Evaluations desc

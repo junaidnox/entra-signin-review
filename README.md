@@ -1,5 +1,14 @@
 # Microsoft Entra sign-in review
 
+[![Lab checks](https://github.com/junaidnox/entra-signin-review/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/junaidnox/entra-signin-review/actions/workflows/checks.yml)
+
+```mermaid
+flowchart LR
+    SigninLogs --> Interactive --> Correlation --> Triage
+```
+
+[Conditional Access lab](conditional-access/README.md) · [Watch the offline replay](demo.mp4)
+
 A user reaches two applications after three unsuccessful interactive sign-ins. Which success deserves a closer look?
 
 ## Run the case

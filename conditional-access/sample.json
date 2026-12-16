@@ -1,0 +1,35 @@
+[
+  {
+    "Id": "a",
+    "IsInteractive": true,
+    "ResultType": "0",
+    "ConditionalAccessPolicies": [
+      {
+        "id": "orders-policy",
+        "result": "reportOnlyFailure"
+      }
+    ]
+  },
+  {
+    "Id": "a",
+    "IsInteractive": true,
+    "ResultType": "0",
+    "ConditionalAccessPolicies": [
+      {
+        "id": "orders-policy",
+        "result": "reportOnlyFailure"
+      }
+    ]
+  },
+  {
+    "Id": "b",
+    "IsInteractive": true,
+    "ResultType": "0",
+    "ConditionalAccessPolicies": [
+      {
+        "id": "orders-policy",
+        "result": "reportOnlyNotApplied"
+      }
+    ]
+  }
+]
