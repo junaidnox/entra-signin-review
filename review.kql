@@ -1,0 +1,21 @@
+let events = materialize(
+    SigninLogs
+    | where TimeGenerated >= ago(1d) and IsInteractive == true
+    | where isnotempty(UserId) and isnotempty(AppId) and isnotempty(Id)
+    | where ResultType matches regex @"^[0-9]+$"
+    | project TimeGenerated, UserId, AppId, Id, ResultType
+    | distinct *
+);
+events
+| where ResultType == "0" and TimeGenerated >= ago(1d) + 10m
+| project UserId, AppId, SuccessId=Id, SuccessTime=TimeGenerated
+| join kind=inner (
+    events
+    | where ResultType != "0"
+    | project UserId, AppId, FailureId=Id, FailureTime=TimeGenerated
+) on UserId, AppId
+| where FailureTime >= SuccessTime - 10m and FailureTime < SuccessTime
+| summarize Failures=count(), FirstFailure=min(FailureTime), Evidence=make_set(FailureId, 20)
+    by UserId, AppId, SuccessId, SuccessTime
+| where Failures >= 3
+| order by SuccessTime desc

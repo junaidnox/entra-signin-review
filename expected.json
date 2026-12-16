@@ -1,0 +1,13 @@
+[
+  {
+    "user": "demo-user",
+    "app": "orders",
+    "success": "sign-4",
+    "prior_failures": [
+      "sign-1",
+      "sign-2",
+      "sign-3"
+    ],
+    "time": "2026-04-10T10:04:00Z"
+  }
+]
